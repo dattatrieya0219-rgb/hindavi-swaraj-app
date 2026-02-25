@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindavi Swaraj Interactive Learning App</title>
+
+<style>
+:root{
+  --bg:#f4f6f9;
+  --card:rgba(255,255,255,0.75);
+  --primary:#ff7a00; /* saffron accent */
+  --text:#1f2937;
+  --radius:14px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial;}
+
+body{
+  background:linear-gradient(135deg,#fff7ed,#fff);
+  color:var(--text);
+  padding:20px;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+}
+
+header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+header h1{
+  font-size:28px;
+  color:var(--primary);
+}
+
+header p{
+  margin-top:6px;
+  font-size:14px;
+}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  margin-bottom:20px;
+}
+
+.tab{
+  padding:10px 14px;
+  border:none;
+  background:#fff;
+  border-radius:999px;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  transition:.3s;
+  white-space:nowrap;
+}
+
+.tab.active{
+  background:var(--primary);
+  color:#fff;
+}
+
+/* Card */
+.card{
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  animation:fade .35s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+ul{
+  margin-top:10px;
+  padding-left:20px;
+}
+
+.highlight{
+  margin-top:16px;
+  padding:12px;
+  border-left:4px solid var(--primary);
+  background:#fff7ed;
+  border-radius:8px;
+  font-weight:600;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  header h1{font-size:22px;}
+  .card{padding:16px;}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>Hindavi Swaraj – Interactive Concepts Dashboard</h1>
+  <p>Rule should belong to native people (“Hindavi”) rather than foreign powers.</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab(0,this)">Self-Governance</button>
+  <button class="tab" onclick="showTab(1,this)">Protection</button>
+  <button class="tab" onclick="showTab(2,this)">Religious Tolerance</button>
+  <button class="tab" onclick="showTab(3,this)">Ganimi Kava</button>
+  <button class="tab" onclick="showTab(4,this)">Administration</button>
+</div>
+
+<div id="content"></div>
+
+</div>
+
+<script>
+const data = [
+
+{
+title:"⚔️ Self-Governance (Swaraj)",
+desc:"One of the most important principles was independent governance.",
+points:[
+"Local administration instead of Mughal or Sultanate control",
+"Strong fort-based governance system",
+"Council of ministers called Ashta Pradhan",
+"Decisions focused on people’s welfare"
+],
+highlight:"Swaraj meant political freedom + responsible leadership."
+},
+
+{
+title:"🛡️ Protection of Culture & People",
+points:[
+"Safety of common citizens",
+"Protection of temples, traditions, and local economy",
+"Strict rules against harming civilians during war"
+],
+highlight:"Governance was people-centric, not just military expansion."
+},
+
+{
+title:"🌿 Religious Tolerance & Inclusive Rule",
+points:[
+"Officers and soldiers came from different faiths",
+"Mosques and religious places were respected",
+"Policies focused on justice, not forced conversion"
+],
+highlight:"Hindavi Swaraj = inclusive governance, not sectarian rule."
+},
+
+{
+title:"🗡️ Strategic Military System (Ganimi Kava)",
+points:[
+"Guerrilla tactics called Ganimi Kava",
+"Strong network of hill forts",
+"Fast cavalry and strategic intelligence",
+"Development of an early Indian navy"
+],
+highlight:"Military strategy protected independence without massive armies."
+},
+
+{
+title:"⚖️ Efficient Administration & Economy",
+points:[
+"Fair tax collection (Chauth & Sardeshmukhi reforms)",
+"Support for farmers and traders",
+"Secure coastal trade routes",
+"Organized record-keeping"
+],
+highlight:"Economic stability was essential for sustaining Swaraj."
+}
+
+];
+
+const content=document.getElementById("content");
+
+function render(index){
+  const tab=data[index];
+  content.innerHTML=`
+    <div class="card">
+      <h2>${tab.title}</h2>
+      ${tab.desc?`<p style="margin-top:8px">${tab.desc}</p>`:""}
+      <ul>
+        ${tab.points.map(p=>`<li>${p}</li>`).join("")}
+      </ul>
+      <div class="highlight">${tab.highlight}</div>
+    </div>
+  `;
+}
+
+function showTab(index,el){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  render(index);
+}
+
+render(0);
+</script>
+
+</body>
+</html>
